@@ -7,6 +7,11 @@ class ProductSerializer(serializers.ModelSerializer):
         model = Product
         fields = ('name', 'price', 'category')
 
+    def validate_price(self, value):
+        if value <= 0:
+            raise serializers.ValidationError('Price must be positive')
+        return value
+
 
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
